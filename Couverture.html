@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortfolioBoost - Couverture</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0B1F3B;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #0B1F3B;
+            color: #F5F7FA;
+        }
+        .font-sora {
+            font-family: 'Sora', sans-serif;
+        }
+        .accent-text {
+            color: #2F80ED;
+        }
+        .success-text {
+            color: #27AE60;
+        }
+        /* Geometric decorations */
+        .circle-decor {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            background-color: #2F80ED;
+        }
+        .grid-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle, #2F80ED 1px, transparent 1px);
+            background-size: 40px 40px;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Background Elements -->
+<div class="grid-pattern"></div>
+<div class="circle-decor" style="width: 600px; height: 600px; top: -200px; right: -100px; background-color: #2F80ED; opacity: 0.08;"></div>
+<div class="circle-decor" style="width: 400px; height: 400px; bottom: -100px; left: -100px; background-color: #27AE60; opacity: 0.05;"></div>
+<!-- Top Navigation / Logo Area -->
+<div class="relative z-10 w-full px-16 pt-12 flex justify-between items-center">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center text-white text-xl font-bold shadow-lg" style="background-color: #2F80ED;">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<p class="font-sora text-2xl font-bold tracking-tight text-white m-0">PortfolioBoost</p>
+</div>
+<div class="flex items-center gap-2 text-gray-300">
+<i class="fa-solid fa-location-dot text-sm" style="color: #2F80ED;"></i>
+<p class="text-sm font-medium m-0">Dakar, Sénégal / Afrique francophone</p>
+</div>
+</div>
+<!-- Main Content -->
+<div class="relative z-10 flex flex-1 flex-col justify-center px-24 pb-12">
+<div class="max-w-4xl">
+<!-- Badge -->
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-700 bg-gray-800 bg-opacity-50 mb-8">
+<span class="w-2 h-2 rounded-full" style="background-color: #27AE60;"></span>
+<p class="text-xs font-semibold uppercase tracking-wider text-gray-300 m-0">Pour Étudiants, Diplômés &amp; Freelances</p>
+</div>
+<!-- Headline -->
+<h1 class="font-sora text-7xl font-extrabold leading-tight mb-6 tracking-tight text-white">
+                    Un portfolio qui <br/>
+<span style="color: #2F80ED;">te fait recruter.</span>
+</h1>
+<!-- Subheadline -->
+<p class="text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed font-light">
+                    Ne laisse plus ton CV se perdre dans la masse. Créez une présence en ligne professionnelle, mobile-first et orientée résultats.
+                </p>
+<!-- CTA Section -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transition-all transform hover:-translate-y-1" style="background-color: #2F80ED;">
+<i class="fa-brands fa-whatsapp text-3xl text-white"></i>
+<div class="flex flex-col">
+<p class="text-xs font-medium text-blue-100 uppercase tracking-wide m-0">Démarrer maintenant</p>
+<p class="text-xl font-bold text-white m-0">+221 78 181 17 56</p>
+</div>
+</div>
+<div class="flex items-center gap-3 px-6 py-4">
+<div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center bg-gray-800 -ml-4 z-30">
+<i class="fa-solid fa-user text-xs text-gray-300"></i>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center bg-gray-700 -ml-4 z-20">
+<i class="fa-solid fa-user text-xs text-gray-300"></i>
+</div>
+<div class="w-10 h-10 rounded-full border-2 border-white flex items-center justify-center bg-gray-600 -ml-4 z-10">
+<i class="fa-solid fa-user text-xs text-gray-300"></i>
+</div>
+<p class="text-sm font-medium text-gray-400 ml-2 m-0">Rejoins les premiers inscrits</p>
+</div>
+</div>
+<div class="mt-6 flex items-center gap-2">
+<p class="text-sm text-gray-400 m-0"><i class="fa-regular fa-comment-dots mr-2" style="color: #27AE60;"></i>Écris <span class="font-bold text-white">« PORTFOLIO »</span> sur WhatsApp pour démarrer.</p>
+</div>
+</div>
+</div>
+<!-- Decorative Footer Line -->
+<div class="absolute bottom-0 left-0 w-full h-2" style="background-color: #2F80ED;"></div>
+<div class="absolute bottom-0 left-0 h-2" style="width: 30%; background-color: #27AE60; z-index: 20;"></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortfolioBoost - Processus</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #F5F7FA;
+            color: #111827;
+        }
+        .font-sora { font-family: 'Sora', sans-serif; }
+        .bg-deep { background-color: #0B1F3B; }
+        .bg-accent { background-color: #2F80ED; }
+        .bg-success { background-color: #27AE60; }
+        .text-deep { color: #0B1F3B; }
+        .text-accent { color: #2F80ED; }
+        .text-success { color: #27AE60; }
+        
+        .step-card {
+            background-color: white;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #E5E7EB;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.08);
+            border-color: #BFDBFE;
+        }
+        
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Sora', sans-serif;
+            font-weight: 700;
+            font-size: 20px;
+            margin-bottom: 16px;
+        }
+        
+        .step-1 .step-number { background-color: rgba(47, 128, 237, 0.1); color: #2F80ED; }
+        .step-2 .step-number { background-color: rgba(11, 31, 59, 0.1); color: #0B1F3B; }
+        .step-3 .step-number { background-color: rgba(39, 174, 96, 0.1); color: #27AE60; }
+        .step-4 .step-number { background-color: #0B1F3B; color: white; }
+        
+        .connector {
+            position: absolute;
+            top: 40%;
+            right: -25px;
+            width: 50px;
+            height: 2px;
+            background-color: #E5E7EB;
+            z-index: 0;
+        }
+        
+        .connector::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: -4px;
+            width: 8px;
+            height: 8px;
+            border-top: 2px solid #E5E7EB;
+            border-right: 2px solid #E5E7EB;
+            transform: rotate(45deg);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            position: relative;
+        }
+        
+        .duration-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        
+        .badge-blue { background-color: #EFF6FF; color: #2F80ED; }
+        .badge-gray { background-color: #F3F4F6; color: #4B5563; }
+        .badge-green { background-color: #ECFDF5; color: #059669; }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 4px;
+            background-color: #E5E7EB;
+            border-radius: 2px;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .progress-bar-fill {
+            height: 100%;
+            background-color: #2F80ED;
+            border-radius: 2px;
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+        
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            background-color: white;
+            border: 3px solid #2F80ED;
+            border-radius: 50%;
+            position: absolute;
+            top: -4px;
+            z-index: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="w-full px-16 pt-10 mb-8 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-md bg-accent">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<p class="font-sora text-xl font-bold tracking-tight text-gray-800 m-0">PortfolioBoost</p>
+</div>
+<h1 class="font-sora text-4xl font-extrabold text-gray-900 leading-tight">
+                    Notre process en 4 étapes
+                </h1>
+<p class="text-gray-500 mt-2 text-lg">Simple, rapide et transparent. Du brief à la mise en ligne.</p>
+</div>
+<div class="bg-white px-5 py-3 rounded-xl border border-gray-200 shadow-sm flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-green-50 flex items-center justify-center text-green-600">
+<i class="fa-solid fa-clock"></i>
+</div>
+<div>
+<p class="text-xs text-gray-500 font-bold uppercase tracking-wide m-0">Délai moyen</p>
+<p class="text-gray-900 font-sora font-bold text-lg m-0">48h à 72h</p>
+</div>
+</div>
+</div>
+<!-- Process Steps -->
+<div class="flex-1 px-16 pb-12 flex flex-col justify-center relative z-10">
+<div class="process-grid">
+<!-- Step 1 -->
+<div class="step-card step-1">
+<div class="flex justify-between items-start">
+<div class="step-number">01</div>
+<div class="duration-badge badge-blue">
+<i class="fa-regular fa-clock"></i> 15-20 min
+                        </div>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-3">Brief Express</h3>
+<p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
+                        Discussion rapide sur WhatsApp ou appel pour définir tes objectifs, ta cible et tes inspirations.
+                    </p>
+<div class="border-t border-gray-100 pt-3 mt-auto">
+<p class="text-xs font-semibold text-gray-500 m-0 flex items-center gap-2">
+<i class="fa-solid fa-bullseye text-accent"></i> Objectifs &amp; Audience
+                        </p>
+</div>
+<!-- Connector arrow (visual only, positioned absolutely) -->
+<div class="hidden lg:block absolute top-1/2 -right-6 w-8 h-8 text-gray-300 z-0 transform -translate-y-1/2 translate-x-1/2">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="step-card step-2">
+<div class="flex justify-between items-start">
+<div class="step-number">02</div>
+<div class="duration-badge badge-gray">
+<i class="fa-solid fa-pen-nib"></i> Création
+                        </div>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-3">Design &amp; Copy</h3>
+<p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
+                        Je structure ton contenu et rédige des accroches orientées résultats pour capter l'attention.
+                    </p>
+<div class="border-t border-gray-100 pt-3 mt-auto">
+<p class="text-xs font-semibold text-gray-500 m-0 flex items-center gap-2">
+<i class="fa-solid fa-layer-group text-deep"></i> Maquette &amp; Textes
+                        </p>
+</div>
+<div class="hidden lg:block absolute top-1/2 -right-6 w-8 h-8 text-gray-300 z-0 transform -translate-y-1/2 translate-x-1/2">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="step-card step-3">
+<div class="flex justify-between items-start">
+<div class="step-number">03</div>
+<div class="duration-badge badge-green">
+<i class="fa-solid fa-code"></i> Technique
+                        </div>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-3">Dév &amp; Intégrations</h3>
+<p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
+                        Développement optimisé, configuration SEO, liens réseaux et formulaires de contact.
+                    </p>
+<div class="border-t border-gray-100 pt-3 mt-auto">
+<p class="text-xs font-semibold text-gray-500 m-0 flex items-center gap-2">
+<i class="fa-solid fa-bolt text-success"></i> Performance &amp; SEO
+                        </p>
+</div>
+<div class="hidden lg:block absolute top-1/2 -right-6 w-8 h-8 text-gray-300 z-0 transform -translate-y-1/2 translate-x-1/2">
+<i class="fa-solid fa-chevron-right"></i>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="step-card step-4">
+<div class="flex justify-between items-start">
+<div class="step-number">04</div>
+<div class="duration-badge badge-blue">
+<i class="fa-solid fa-check-double"></i> Final
+                        </div>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-3">Handover</h3>
+<p class="text-gray-600 text-sm leading-relaxed mb-4 flex-1">
+                        Mise en ligne, vérification mobile ensemble et conseils pour partager ton lien efficacement.
+                    </p>
+<div class="border-t border-gray-100 pt-3 mt-auto">
+<p class="text-xs font-semibold text-gray-500 m-0 flex items-center gap-2">
+<i class="fa-solid fa-rocket text-white bg-blue-500 rounded-full w-4 h-4 flex items-center justify-center text-[8px]"></i> Coaching 15 min
+                        </p>
+</div>
+</div>
+</div>
+<!-- Progress Indicator Bottom -->
+<div class="mt-10 px-8">
+<div class="flex justify-between items-center text-sm font-medium text-gray-400 mb-2">
+<p class="m-0 text-accent font-bold">Démarrage</p>
+<p class="m-0">Validation</p>
+<p class="m-0">Construction</p>
+<p class="m-0 text-deep font-bold">Lancement</p>
+</div>
+<div class="w-full h-2 bg-gray-100 rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full bg-accent w-1/4 rounded-full"></div>
+<div class="absolute top-0 left-1/4 h-full bg-deep w-1/4 opacity-80"></div>
+<div class="absolute top-0 left-2/4 h-full bg-success w-1/4 opacity-80"></div>
+<div class="absolute top-0 left-3/4 h-full bg-deep w-1/4"></div>
+</div>
+</div>
+</div>
+<!-- Footer Strip -->
+<div class="absolute bottom-0 left-0 w-full h-2 flex z-20">
+<div class="h-full bg-deep w-1/3"></div>
+<div class="h-full bg-accent w-1/3"></div>
+<div class="h-full bg-success w-1/3"></div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PortfolioBoost - Un portfolio qui te fait recruter</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F5F7FA;
+            color: #111827;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        .font-sora {
+            font-family: 'Sora', sans-serif;
+        }
+
+        .bg-deep {
+            background-color: #0B1F3B;
+        }
+
+        .text-deep {
+            color: #0B1F3B;
+        }
+
+        .bg-accent {
+            background-color: #2F80ED;
+        }
+
+        .text-accent {
+            color: #2F80ED;
+        }
+
+        .bg-success {
+            background-color: #27AE60;
+        }
+
+        .text-success {
+            color: #27AE60;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: 0;
+        }
+
+        /* Modern Card Hover Effects */
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Phone Mockup */
+        .phone-mockup {
+            border: 12px solid #111827;
+            border-radius: 40px;
+            overflow: hidden;
+            background: #111827;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+    </style>
+</head>
+
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white shadow-md py-4">
+        <div class="container mx-auto px-6">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div
+                        class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center text-white text-xl font-bold shadow-lg transform transition-transform duration-300 group-hover:scale-110">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <span
+                        class="font-sora text-xl font-bold tracking-tight text-gray-900 group-hover:text-blue-600 transition-colors">PortfolioBoost</span>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center gap-8 font-medium text-gray-700">
+                    <a href="#probleme" class="hover:text-blue-600 transition-colors relative group">
+                        Pourquoi ?
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#solution" class="hover:text-blue-600 transition-colors relative group">
+                        La Solution
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#exemples" class="hover:text-blue-600 transition-colors relative group">
+                        Exemples
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                    <a href="#tarifs" class="hover:text-blue-600 transition-colors relative group">
+                        Tarifs
+                        <span
+                            class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                    </a>
+                </div>
+
+                <!-- Desktop CTA -->
+                <a href="#contact"
+                    class="hidden md:flex items-center gap-2 bg-green-500 text-white px-6 py-2.5 rounded-full font-bold shadow-md hover:bg-green-600 hover:shadow-lg transition-all transform hover:-translate-y-0.5 active:scale-95">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> <span>Démarrer</span>
+                </a>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn"
+                    class="md:hidden text-gray-800 text-2xl focus:outline-none p-2 rounded-md hover:bg-gray-100 transition-colors">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu"
+            class="fixed left-0 w-full bg-white border-b border-gray-100 shadow-xl transform origin-top scale-y-0 opacity-0 transition-all duration-300 md:hidden z-40"
+            style="top: 72px;">
+            <div class="flex flex-col p-6 gap-2">
+                <a href="#probleme"
+                    class="flex items-center gap-3 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 p-3 rounded-xl transition-colors mobile-link">
+                    <i class="fa-solid fa-question-circle w-6 text-center"></i> Pourquoi ?
+                </a>
+                <a href="#solution"
+                    class="flex items-center gap-3 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 p-3 rounded-xl transition-colors mobile-link">
+                    <i class="fa-solid fa-lightbulb w-6 text-center"></i> La Solution
+                </a>
+                <a href="#exemples"
+                    class="flex items-center gap-3 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 p-3 rounded-xl transition-colors mobile-link">
+                    <i class="fa-solid fa-images w-6 text-center"></i> Exemples
+                </a>
+                <a href="#tarifs"
+                    class="flex items-center gap-3 text-lg font-medium text-gray-700 hover:text-blue-600 hover:bg-blue-50 p-3 rounded-xl transition-colors mobile-link">
+                    <i class="fa-solid fa-tag w-6 text-center"></i> Tarifs
+                </a>
+                <div class="h-px bg-gray-100 my-2"></div>
+                <a href="#contact"
+                    class="flex justify-center items-center gap-2 bg-green-500 text-white px-5 py-3 rounded-xl font-bold shadow-md hover:bg-green-600 transition-all mobile-link">
+                    <i class="fa-brands fa-whatsapp"></i> Démarrer maintenant
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative bg-deep pt-32 pb-24 overflow-hidden">
+        <!-- Background Decorations -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0">
+            <div class="blob w-96 h-96 bg-blue-600/20 top-0 right-0 animate-pulse"></div>
+            <div class="blob w-64 h-64 bg-green-500/10 bottom-0 left-0"></div>
+            <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+        </div>
+
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-center gap-12">
+                <div class="md:w-1/2 text-left">
+                    <div
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-gray-600 bg-gray-800/50 mb-6 backdrop-blur-sm">
+                        <span class="w-2 h-2 rounded-full bg-success"></span>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-gray-300 m-0">Pour Étudiants,
+                            Diplômés & Freelances</p>
+                    </div>
+                    <h1
+                        class="font-sora text-5xl md:text-7xl font-extrabold leading-tight mb-6 tracking-tight text-white">
+                        Un portfolio qui <br />
+                        <span class="text-accent">te fait recruter.</span>
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 leading-relaxed font-light max-w-xl">
+                        Ne laisse plus ton CV se perdre dans la masse. Créez une présence en ligne professionnelle,
+                        mobile-first et orientée résultats.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-start gap-4">
+                        <a href="#contact"
+                            class="flex items-center gap-4 px-8 py-4 rounded-xl shadow-xl hover:shadow-accent/40 bg-accent text-white transition-all transform hover:-translate-y-1">
+                            <i class="fa-brands fa-whatsapp text-3xl"></i>
+                            <div class="flex flex-col text-left">
+                                <span class="text-xs font-medium text-blue-100 uppercase tracking-wide">Démarrer
+                                    maintenant</span>
+                                <span class="text-lg font-bold">+221 78 181 17 56</span>
+                            </div>
+                        </a>
+                        <div
+                            class="flex items-center gap-3 px-6 py-4 bg-white/5 rounded-xl backdrop-blur-sm border border-white/10">
+                            <div class="flex -space-x-3">
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-deep flex items-center justify-center bg-gray-200">
+                                    <i class="fa-solid fa-user text-[10px] text-gray-500"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-deep flex items-center justify-center bg-gray-300">
+                                    <i class="fa-solid fa-user text-[10px] text-gray-500"></i>
+                                </div>
+                                <div
+                                    class="w-10 h-10 rounded-full border-2 border-deep flex items-center justify-center bg-gray-400">
+                                    <i class="fa-solid fa-user text-[10px] text-gray-500"></i>
+                                </div>
+                            </div>
+                            <p class="text-sm font-medium text-gray-300 mb-0">Rejoins les premiers inscrits</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Visual Decoration for Hero -->
+                <div class="md:w-1/2 flex justify-center relative">
+                    <div
+                        class="bg-white/10 backdrop-blur-lg p-6 rounded-2xl border border-white/10 shadow-2xl skew-y-3 transform hover:skew-y-0 transition-transform duration-500">
+                        <div class="bg-white rounded-lg p-4 shadow-inner max-w-xs mx-auto">
+                            <div class="h-2 w-20 bg-gray-200 rounded mb-4"></div>
+                            <div class="h-8 w-40 bg-gray-800 rounded mb-2"></div>
+                            <div class="h-32 bg-gray-100 rounded mb-4 flex items-center justify-center text-gray-300">
+                                <i class="fa-regular fa-image text-3xl"></i>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="h-2 w-full bg-gray-200 rounded"></div>
+                                <div class="h-2 w-5/6 bg-gray-200 rounded"></div>
+                                <div class="h-2 w-4/6 bg-gray-200 rounded"></div>
+                            </div>
+                            <div class="mt-4 flex gap-2">
+                                <div class="h-8 w-1/2 bg-accent rounded"></div>
+                                <div class="h-8 w-1/2 bg-gray-200 rounded"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative Footer Line -->
+        <div class="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-deep via-accent to-success"></div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="probleme" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold tracking-wider uppercase text-sm">Le constat</span>
+                <h2 class="font-sora text-4xl font-extrabold text-gray-900 mt-2 mb-4">Pourquoi tant de candidatures
+                    restent sans réponse ?</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">Dans un marché saturé, un simple PDF ne suffit plus
+                    pour montrer la qualité de ton travail.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="p-6 bg-gray-50 rounded-2xl hover-lift border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-blue-100 text-accent rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-users-viewfinder"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Concurrence élevée</h3>
+                    <p class="text-gray-600 text-sm">Des centaines de profils similaires postulent. Sans élément
+                        distinctif, ton dossier passe inaperçu.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="p-6 bg-gray-50 rounded-2xl hover-lift border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-red-100 text-red-500 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-eye-slash"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Manque de preuves</h3>
+                    <p class="text-gray-600 text-sm">Affirmer "autonome et rigoureux" ne prouve rien. Les recruteurs
+                        veulent voir des résultats concrets.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="p-6 bg-gray-50 rounded-2xl hover-lift border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-yellow-100 text-yellow-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Mobile frustrant</h3>
+                    <p class="text-gray-600 text-sm">Plus de 50% des recruteurs consultent sur mobile. Zoomer sur un PDF
+                        illisible est un "Non" immédiat.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="p-6 bg-gray-50 rounded-2xl hover-lift border border-gray-100">
+                    <div
+                        class="w-14 h-14 bg-purple-100 text-purple-600 rounded-full flex items-center justify-center text-2xl mb-4">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Identité dispersée</h3>
+                    <p class="text-gray-600 text-sm">LinkedIn, GitHub, PDF ailleurs... Les recruteurs ne prennent pas le
+                        temps de tout rassembler.</p>
+                </div>
+            </div>
+
+            <!-- Insight Stats -->
+            <div
+                class="mt-12 bg-deep text-white rounded-3xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-8 shadow-2xl">
+                <div class="md:w-1/2">
+                    <h3 class="font-sora text-2xl font-bold mb-2">Ce que veulent les recruteurs</h3>
+                    <p class="text-gray-300">Une compréhension immédiate de ton profil en moins de 30 secondes.</p>
+                </div>
+                <div class="md:w-1/2 flex gap-4">
+                    <div class="flex-1 bg-white/10 backdrop-blur rounded-xl p-4 border border-white/10">
+                        <div class="text-3xl font-bold font-sora mb-1 text-accent">7s</div>
+                        <div class="text-xs text-gray-300">Temps moyen sur un CV</div>
+                    </div>
+                    <div class="flex-1 bg-white/10 backdrop-blur rounded-xl p-4 border border-white/10">
+                        <div class="text-3xl font-bold font-sora mb-1 text-success">30s</div>
+                        <div class="text-xs text-gray-300">Pour comprendre ton profil</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="py-20 bg-gray-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-50/50 skew-x-12 transform translate-x-1/4"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col md:flex-row items-end justify-between mb-12 gap-6">
+                <div class="md:w-2/3">
+                    <span class="text-accent font-bold tracking-wider uppercase text-sm">La Solution</span>
+                    <h2 class="font-sora text-4xl font-extrabold text-gray-900 mt-2">Tout ce dont tu as besoin pour
+                        faire la différence</h2>
+                </div>
+                <div class="flex gap-3">
+                    <div class="px-4 py-2 bg-white rounded-lg border border-blue-100 shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-check text-accent text-sm"></i>
+                        <p class="text-sm font-semibold text-deep m-0">Optimisé Recrutement</p>
+                    </div>
+                    <div
+                        class="px-4 py-2 bg-white rounded-lg border border-green-100 shadow-sm flex items-center gap-2">
+                        <i class="fa-solid fa-bolt text-green-600 text-sm"></i>
+                        <p class="text-sm font-semibold text-deep m-0">Prêt en 48h</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Features -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-blue-50 text-accent flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-palette"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Design Professionnel</h3>
+                    <p class="text-gray-600 text-sm">Une esthétique épurée, moderne et crédible qui valorise
+                        instantanément ton image.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-blue-50 text-accent flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-mobile-screen-button"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">100% Mobile-First</h3>
+                    <p class="text-gray-600 text-sm">Une expérience fluide et parfaite sur smartphone, le support
+                        privilégié des recruteurs.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gray-100 text-deep flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-chess-queen"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Structure Stratégique</h3>
+                    <p class="text-gray-600 text-sm">Accroches percutantes et hiérarchie de l'information pour
+                        convaincre.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-gray-100 text-deep flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-share-nodes"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Centralisation</h3>
+                    <p class="text-gray-600 text-sm">Connexions directes vers LinkedIn, GitHub, Behance et ton CV PDF
+                        téléchargeable.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-green-50 text-success flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Vitesse & SEO</h3>
+                    <p class="text-gray-600 text-sm">Un site ultra-rapide optimisé pour Google, qui charge
+                        instantanément.</p>
+                </div>
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm border border-gray-100 hover:border-accent transiton-colors group">
+                    <div
+                        class="w-12 h-12 rounded-xl bg-green-50 text-success flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Lien Unique</h3>
+                    <p class="text-gray-600 text-sm">Un lien court et mémorable à partager partout (CV, WhatsApp, Bio).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="font-sora text-3xl font-bold text-gray-900">Transformation immédiate</h2>
+                <p class="text-gray-500">L'impact visuel sur ta candidature</p>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 items-stretch justify-center relative">
+                <!-- VS Badge -->
+                <div
+                    class="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 z-10 md:flex hidden w-16 h-16 bg-deep text-white rounded-full items-center justify-center font-bold text-xl border-4 border-white shadow-xl">
+                    VS</div>
+
+                <!-- Before -->
+                <div
+                    class="flex-1 bg-white border border-gray-200 rounded-2xl p-8 opacity-80 hover:opacity-100 transition-opacity">
+                    <div class="flex items-center gap-4 mb-6 border-b border-gray-100 pb-4">
+                        <div
+                            class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 text-xl">
+                            <i class="fa-regular fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-500">Candidat Classique</h3>
+                            <p class="text-xs text-gray-400">CV PDF & Profil Standard</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fa-solid fa-xmark text-gray-400 bg-gray-100 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>CV Générique:</strong> Difficile à lire sur mobile</div>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fa-solid fa-share-nodes text-gray-400 bg-gray-100 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>Projets Dispersés:</strong> Liens perdus dans le texte</div>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-600">
+                            <i class="fa-solid fa-eye-slash text-gray-400 bg-gray-100 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>Faible Mémorisation:</strong> Noyé dans la masse</div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- After -->
+                <div
+                    class="flex-1 bg-white border-2 border-accent rounded-2xl p-8 shadow-2xl relative overflow-hidden transform md:scale-105">
+                    <div
+                        class="absolute top-0 right-0 bg-success text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg">
+                        RECOMMANDÉ</div>
+                    <div class="flex items-center gap-4 mb-6 border-b border-blue-50 pb-4">
+                        <div
+                            class="w-12 h-12 bg-accent rounded-full flex items-center justify-center text-white text-xl shadow-lg">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-900">Candidat PortfolioBoost</h3>
+                            <p class="text-xs text-accent">Moderne, Visible, Pro</p>
+                        </div>
+                    </div>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i class="fa-solid fa-check text-accent bg-blue-50 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>Lien Mobile-First:</strong> Accessible partout</div>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i class="fa-solid fa-layer-group text-accent bg-blue-50 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>Projets Structurés:</strong> Preuves tangibles</div>
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800">
+                            <i class="fa-solid fa-fingerprint text-accent bg-blue-50 p-1.5 rounded"></i>
+                            <div class="text-sm"><strong>Mémorable:</strong> Design qui marque les esprits</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#demo"
+                    class="text-sm font-semibold text-gray-500 hover:text-accent flex items-center justify-center gap-2">
+                    Voir concrètement la différence <i class="fa-solid fa-arrow-down animate-bounce"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section (Phone) -->
+    <section id="exemples" class="py-20 bg-deep text-white overflow-hidden relative">
+        <div
+            class="absolute top-0 left-0 w-full h-full opacity-10 bg-[radial-gradient(#2F80ED_1px,transparent_1px)] [background-size:24px_24px]">
+        </div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Left: Text -->
+                <div class="lg:w-1/2">
+                    <span
+                        class="bg-white/10 text-white border border-white/20 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4 inline-block">Exemple
+                        réel</span>
+                    <h2 class="font-sora text-4xl font-extrabold mb-6">Ce que le recruteur voit en <span
+                            class="text-accent">30 secondes</span></h2>
+
+                    <div class="space-y-6">
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-accent text-xl flex-shrink-0">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Positionnement Clair</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Identité claire dès le premier écran.
+                                    Le recruteur sait immédiatement quel poste tu vises.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-accent text-xl flex-shrink-0">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Projets & Résultats</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Mise en avant visuelle de tes
+                                    réalisations concrètes plutôt qu'une simple liste.</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div
+                                class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center text-success text-xl flex-shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg">Contact Immédiat</h4>
+                                <p class="text-gray-400 text-sm leading-relaxed">Un bouton WhatsApp/Email toujours
+                                    visible pour convertir l'intérêt en entretien.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 p-4 bg-white/5 border border-white/10 rounded-xl flex items-center gap-4">
+                        <div class="bg-white p-1 rounded-lg">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://portfolioboost.sn"
+                                alt="QR Code" class="w-20 h-20">
+                        </div>
+                        <div>
+                            <p class="font-bold text-white mb-1">Testez l'expérience mobile</p>
+                            <p class="text-xs text-gray-400">Scannez ce code pour voir le résultat.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Mobile Mockup -->
+                <div class="lg:w-1/2 flex justify-center">
+                    <div
+                        class="phone-mockup relative w-[300px] h-[600px] border-gray-800 bg-gray-800 border-[14px] rounded-[2.5rem] shadow-xl">
+                        <div class="h-[32px] w-[3px] bg-gray-800 absolute -start-[17px] top-[72px] rounded-s-lg"></div>
+                        <div class="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[124px] rounded-s-lg"></div>
+                        <div class="h-[46px] w-[3px] bg-gray-800 absolute -start-[17px] top-[178px] rounded-s-lg"></div>
+                        <div class="h-[64px] w-[3px] bg-gray-800 absolute -end-[17px] top-[142px] rounded-e-lg"></div>
+                        <div class="rounded-[2rem] overflow-hidden w-full h-full bg-white relative">
+                            <!-- Mockup Content -->
+                            <div class="bg-deep p-6 text-center text-white pb-8">
+                                <div
+                                    class="w-16 h-16 bg-accent rounded-full mx-auto mb-3 border-4 border-white shadow-lg overflow-hidden flex items-center justify-center">
+                                    <i class="fa-solid fa-user text-2xl"></i>
+                                </div>
+                                <h3 class="font-bold text-lg">Papa Bothie</h3>
+                                <p class="text-xs text-blue-200">Full Stack Dév</p>
+                                <div class="mt-4 flex gap-2 justify-center">
+                                    <span class="text-[10px] bg-white/20 px-3 py-1 rounded-full">React</span>
+                                    <span class="text-[10px] bg-white/20 px-3 py-1 rounded-full">Node</span>
+                                    <span class="text-[10px] bg-white/20 px-3 py-1 rounded-full">Python</span>
+                                </div>
+                            </div>
+                            <div class="p-4 -mt-4 bg-white rounded-t-3xl relative z-10 h-full">
+                                <p class="text-xs font-bold text-gray-400 uppercase mb-3">Projets Récents</p>
+                                <div class="space-y-3">
+                                    <div class="flex gap-3 p-3 border border-gray-100 rounded-xl shadow-sm">
+                                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex-shrink-0"></div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-800">E-Commerce App</h4>
+                                            <p class="text-[10px] text-gray-500">React • Redux • Stripe</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 p-3 border border-gray-100 rounded-xl shadow-sm">
+                                        <div class="w-12 h-12 bg-green-100 rounded-lg flex-shrink-0"></div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-800">Dashboard Admin</h4>
+                                            <p class="text-[10px] text-gray-500">Vue.js • Firebase</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex gap-3 p-3 border border-gray-100 rounded-xl shadow-sm">
+                                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex-shrink-0"></div>
+                                        <div>
+                                            <h4 class="font-bold text-sm text-gray-800">API Gateway</h4>
+                                            <p class="text-[10px] text-gray-500">Java Spring Boot</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div
+                                    class="absolute bottom-16 left-4 right-4 bg-green-500 text-white py-3 rounded-xl text-center font-bold text-sm shadow-lg flex items-center justify-center gap-2">
+                                    <i class="fa-brands fa-whatsapp"></i> Discuter
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-accent font-bold tracking-wider uppercase text-sm">Le Processus</span>
+                <h2 class="font-sora text-4xl font-extrabold text-gray-900 mt-2">Simple, rapide et transparent</h2>
+                <div
+                    class="inline-flex items-center gap-2 mt-4 bg-white px-4 py-2 rounded-full border border-gray-200 shadow-sm">
+                    <i class="fa-solid fa-clock text-green-500"></i>
+                    <span class="text-sm font-bold text-gray-700">Délai moyen : 48h à 72h</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-6">
+                <!-- Step 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 relative group">
+                    <div
+                        class="absolute -top-4 -left-4 w-10 h-10 bg-blue-50 text-accent font-bold rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+                        01</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Brief Express</h3>
+                    <p class="text-sm text-gray-500">15-20 min de discussion pour définir tes objectifs et ta cible.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 relative group">
+                    <div
+                        class="absolute -top-4 -left-4 w-10 h-10 bg-gray-100 text-deep font-bold rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+                        02</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Design & Copy</h3>
+                    <p class="text-sm text-gray-500">Création de la structure et rédaction des textes percutants.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 relative group">
+                    <div
+                        class="absolute -top-4 -left-4 w-10 h-10 bg-green-50 text-success font-bold rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+                        03</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Développement</h3>
+                    <p class="text-sm text-gray-500">Mise en place technique, optimisations SEO et intégrations.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="bg-white p-6 rounded-2xl border border-gray-100 relative group">
+                    <div
+                        class="absolute -top-4 -left-4 w-10 h-10 bg-deep text-white font-bold rounded-full flex items-center justify-center border-4 border-white shadow-sm">
+                        04</div>
+                    <h3 class="font-bold text-lg mt-2 mb-2">Lancement</h3>
+                    <p class="text-sm text-gray-500">Mise en ligne, vérification et coaching pour le partage.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="tarifs" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="font-sora text-4xl font-extrabold text-gray-900">Choisis ton offre</h2>
+                <p class="text-gray-500 mt-2">Investis dans ta carrière. Le retour sur investissement est immédiat.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 items-start max-w-6xl mx-auto">
+                <!-- Starter -->
+                <div
+                    class="bg-white p-8 rounded-2xl border border-gray-200 border-t-4 border-t-gray-400 shadow-sm hover:shadow-lg transition-shadow">
+                    <h3 class="text-2xl font-bold text-gray-800">Starter</h3>
+                    <p class="text-sm text-gray-500 uppercase font-bold tracking-wide mb-6">Essentiel</p>
+                    <p class="text-gray-600 text-sm mb-6">Pour une présence propre rapidement.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-700">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> 1 Page
+                            essentielle</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i> Template
+                            premium</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-green-500"></i>
+                            Mobile-first</li>
+                    </ul>
+                    <a href="#contact"
+                        class="block w-full py-3 text-center border border-gray-300 rounded-lg font-semibold text-gray-600 hover:bg-gray-50">En
+                        savoir plus</a>
+                </div>
+
+                <!-- Pro -->
+                <div
+                    class="bg-white p-8 rounded-2xl border-2 border-accent shadow-xl transform md:-translate-y-4 relative">
+                    <div
+                        class="absolute top-0 left-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-accent text-white px-4 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                        Recommandé</div>
+                    <h3 class="text-3xl font-bold text-gray-900">Pro</h3>
+                    <p class="text-sm text-accent uppercase font-bold tracking-wide mb-6">Recrutement</p>
+                    <p class="text-gray-600 text-sm mb-6">Pour convaincre les recruteurs.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-800 font-medium">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Structure
+                            optimisée</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> 3 à 6 Projets
+                            détaillés</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> Intégrations
+                            (LinkedIn/GitHub)</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-accent"></i> SEO de base
+                        </li>
+                    </ul>
+                    <a href="#contact"
+                        class="block w-full py-3 text-center bg-accent text-white rounded-lg font-bold hover:bg-blue-600 shadow-md transform hover:-translate-y-0.5 transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Commander
+                    </a>
+                </div>
+
+                <!-- Premium -->
+                <div
+                    class="bg-deep text-white p-8 rounded-2xl border border-gray-800 border-t-4 border-t-yellow-500 shadow-lg">
+                    <h3 class="text-2xl font-bold">Premium</h3>
+                    <p class="text-sm text-gray-400 uppercase font-bold tracking-wide mb-6">Signature</p>
+                    <p class="text-gray-300 text-sm mb-6">Pour freelances et profils tech avancés.</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-300">
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Design
+                            100% sur-mesure</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i>
+                            Micro-animations</li>
+                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-yellow-500"></i> Pages
+                            additionnelles</li>
+                    </ul>
+                    <a href="#contact"
+                        class="block w-full py-3 text-center border border-gray-600 rounded-lg font-semibold text-gray-300 hover:bg-white/10">Sur
+                        devis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offer Banner -->
+    <section class="py-12 px-6">
+        <div class="container mx-auto">
+            <div
+                class="bg-deep rounded-3xl p-8 md:p-12 relative overflow-hidden shadow-2xl flex flex-col md:flex-row items-center gap-12">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-accent/20 rounded-full blur-3xl -mr-16 -mt-16"></div>
+
+                <div class="md:w-2/3 relative z-10">
+                    <div
+                        class="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded inline-block mb-4 transform -rotate-2">
+                        OFFRE LIMITÉE</div>
+                    <h2 class="font-sora text-3xl md:text-4xl font-bold text-white mb-4">Audit Gratuit + Réduction Early
+                        Bird</h2>
+                    <p class="text-blue-100 text-lg mb-6">Pour les 20 premiers inscrits : obtiens un diagnostic pro de
+                        ton profil actuel avant même de commencer.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <div class="flex items-center gap-2 text-sm text-white/80 bg-white/5 px-3 py-2 rounded-lg"><i
+                                class="fa-solid fa-magnifying-glass text-accent"></i> Revue Express</div>
+                        <div class="flex items-center gap-2 text-sm text-white/80 bg-white/5 px-3 py-2 rounded-lg"><i
+                                class="fa-solid fa-clipboard-check text-accent"></i> Plan d'action</div>
+                    </div>
+                </div>
+
+                <div class="md:w-1/3 relative z-10 text-center">
+                    <div
+                        class="bg-white p-6 rounded-2xl shadow-xl transform rotate-1 hover:rotate-0 transition-transform duration-300">
+                        <p class="text-gray-500 text-xs font-bold uppercase mb-1">Valeur Totale</p>
+                        <div class="flex items-center justify-center gap-3 mb-2">
+                            <span class="text-gray-400 line-through text-lg">50 000 F</span>
+                            <span class="text-deep text-4xl font-extrabold font-sora">GRATUIT</span>
+                        </div>
+                        <p
+                            class="text-green-600 text-xs font-bold bg-green-50 px-2 py-1 rounded-full inline-block mb-4">
+                            Sans engagement</p>
+                        <a href="#contact"
+                            class="block w-full bg-accent text-white font-bold py-3 rounded-xl hover:bg-blue-600 transition-colors">
+                            Demander mon audit
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA & Footer -->
+    <section id="contact" class="pt-20 pb-10 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto mb-16">
+                <div
+                    class="w-16 h-16 bg-accent/10 text-accent rounded-2xl flex items-center justify-center text-3xl mx-auto mb-6">
+                    <i class="fa-solid fa-handshake-simple"></i>
+                </div>
+                <h2 class="font-sora text-4xl md:text-5xl font-extrabold text-gray-900 mb-6">Prêt à décrocher plus
+                    d'opportunités ?</h2>
+                <p class="text-xl text-gray-500 mb-10">Ne laisse plus ton CV dormir sur une pile. Passe à l'action.</p>
+
+                <div class="flex flex-col md:flex-row justify-center gap-6">
+                    <a href="https://wa.me/221781811756?text=PORTFOLIO" target="_blank"
+                        class="flex flex-col items-center p-8 bg-blue-50 border border-blue-100 rounded-2xl hover:bg-blue-100 transition-colors group cursor-pointer w-full md:w-1/3">
+                        <div
+                            class="w-16 h-16 bg-green-500 text-white rounded-full flex items-center justify-center text-3xl mb-4 shadow-lg group-hover:scale-110 transition-transform">
+                            <i class="fa-brands fa-whatsapp"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-1">WhatsApp Direct</h3>
+                        <p class="text-sm text-gray-500 mb-4">+221 78 181 17 56</p>
+                        <span class="text-accent font-bold text-sm">Réponse rapide <i
+                                class="fa-solid fa-arrow-right ml-1"></i></span>
+                    </a>
+
+                    <div
+                        class="flex flex-col items-center p-8 bg-gray-50 border border-gray-100 rounded-2xl w-full md:w-1/3">
+                        <div
+                            class="w-16 h-16 bg-white text-deep rounded-full flex items-center justify-center text-2xl mb-4 shadow-sm border border-gray-200">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3 class="font-bold text-xl text-gray-900 mb-1">Basé à Dakar</h3>
+                        <p class="text-sm text-gray-500 mb-4">Disponible Afrique Francophone</p>
+                        <div class="flex gap-4 text-gray-400 text-xl">
+                            <i class="fa-brands fa-linkedin hover:text-accent cursor-pointer"></i>
+                            <i class="fa-solid fa-envelope hover:text-accent cursor-pointer"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-gray-100 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
+                <p>&copy; 2024 PortfolioBoost. Tous droits réservés.</p>
+                <div class="flex gap-4 mt-4 md:mt-0">
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-check-circle text-success"></i>
+                        Satisfait ou Révisé</span>
+                    <span class="flex items-center gap-2"><i class="fa-solid fa-bolt text-accent"></i> Livraison
+                        Rapide</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Mobile Menu Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        let isMenuOpen = false;
+
+        function toggleMenu() {
+            isMenuOpen = !isMenuOpen;
+            if (isMenuOpen) {
+                mobileMenu.classList.remove('scale-y-0', 'opacity-0');
+                mobileMenu.classList.add('scale-y-100', 'opacity-100');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+            } else {
+                mobileMenu.classList.remove('scale-y-100', 'opacity-100');
+                mobileMenu.classList.add('scale-y-0', 'opacity-0');
+                mobileMenuBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+
+        // Close menu when clicking a link
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMenuOpen) toggleMenu();
+            });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (isMenuOpen && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+                toggleMenu();
+            }
+        });
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md', 'py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.remove('shadow-md', 'py-2');
+                navbar.classList.add('py-4');
+            }
+        });
+    </script>
+</body>
+
+</html>

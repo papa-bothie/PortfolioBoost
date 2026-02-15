@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortfolioBoost - Avant / Après</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #F5F7FA;
+            color: #111827;
+        }
+        .font-sora { font-family: 'Sora', sans-serif; }
+        .bg-deep { background-color: #0B1F3B; }
+        .text-accent { color: #2F80ED; }
+        .text-success { color: #27AE60; }
+        .bg-accent-light { background-color: rgba(47, 128, 237, 0.1); }
+        .bg-success-light { background-color: rgba(39, 174, 96, 0.1); }
+        
+        .vs-badge {
+            position: absolute;
+            left: 50%;
+            top: 54%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: #0B1F3B;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-family: 'Sora', sans-serif;
+            font-size: 20px;
+            z-index: 20;
+            border: 4px solid #F5F7FA;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .card-before {
+            background-color: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            opacity: 0.9;
+        }
+        
+        .card-after {
+            background-color: #FFFFFF;
+            border: 2px solid #2F80ED;
+            box-shadow: 0 20px 40px -10px rgba(47, 128, 237, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-after::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background-color: #2F80ED;
+        }
+
+        .list-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 16px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: background-color 0.2s;
+        }
+        
+        .card-before .list-item:hover {
+            background-color: #F9FAFB;
+        }
+        
+        .card-after .list-item:hover {
+            background-color: #EFF6FF;
+        }
+
+        .icon-box {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="w-full px-16 pt-10 mb-8 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-md" style="background-color: #2F80ED;">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<p class="font-sora text-xl font-bold tracking-tight text-gray-800 m-0">PortfolioBoost</p>
+</div>
+<h1 class="font-sora text-4xl font-extrabold text-gray-900 leading-tight">
+                    Avant / Après — La transformation
+                </h1>
+<p class="text-gray-500 mt-2 text-lg">L'impact immédiat sur tes candidatures.</p>
+</div>
+</div>
+<!-- Content Area -->
+<div class="flex-1 px-16 pb-12 relative">
+<div class="flex w-full h-full gap-8 relative">
+<!-- VS Badge Center -->
+<div class="vs-badge">VS</div>
+<!-- Left: Avant (Problem) -->
+<div class="flex-1 card-before rounded-2xl p-8 flex flex-col">
+<div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-6">
+<div class="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center text-gray-400 text-2xl">
+<i class="fa-regular fa-file-pdf"></i>
+</div>
+<div>
+<h2 class="font-sora text-2xl font-bold text-gray-400">Le Candidat "Classique"</h2>
+<p class="text-sm text-gray-500 m-0">CV PDF &amp; Profil Standard</p>
+</div>
+</div>
+<div class="flex-1">
+<!-- Item 1 -->
+<div class="list-item">
+<div class="icon-box bg-gray-100 text-gray-400">
+<i class="fa-solid fa-xmark"></i>
+</div>
+<div>
+<p class="font-bold text-gray-600 m-0">CV PDF Générique</p>
+<p class="text-xs text-gray-400 m-0">Statique, difficile à lire sur mobile</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="list-item">
+<div class="icon-box bg-gray-100 text-gray-400">
+<i class="fa-solid fa-share-nodes"></i>
+</div>
+<div>
+<p class="font-bold text-gray-600 m-0">Projets Dispersés</p>
+<p class="text-xs text-gray-400 m-0">Liens GitHub/Behance perdus dans le texte</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="list-item">
+<div class="icon-box bg-gray-100 text-gray-400">
+<i class="fa-solid fa-eye-slash"></i>
+</div>
+<div>
+<p class="font-bold text-gray-600 m-0">Faible Mémorisation</p>
+<p class="text-xs text-gray-400 m-0">Ressemble à tous les autres candidats</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="list-item">
+<div class="icon-box bg-gray-100 text-gray-400">
+<i class="fa-solid fa-phone-slash"></i>
+</div>
+<div>
+<p class="font-bold text-gray-600 m-0">Difficultés de Contact</p>
+<p class="text-xs text-gray-400 m-0">Pas de lien direct pour discuter</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100 text-center">
+<p class="text-sm font-semibold text-gray-400 m-0 uppercase tracking-wide">Résultat : Profil Noyé dans la masse</p>
+</div>
+</div>
+<!-- Right: Après (Solution) -->
+<div class="flex-1 card-after rounded-2xl p-8 flex flex-col">
+<div class="absolute top-4 right-4 bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold border border-green-200">
+                        RECOMMANDÉ
+                    </div>
+<div class="flex items-center gap-4 mb-8 border-b border-gray-100 pb-6">
+<div class="w-16 h-16 rounded-full flex items-center justify-center text-white text-2xl shadow-lg" style="background-color: #2F80ED;">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<div>
+<h2 class="font-sora text-2xl font-bold text-gray-900">Le Candidat PortfolioBoost</h2>
+<p class="text-sm m-0" style="color: #2F80ED;">Professionnel, Moderne, Visible</p>
+</div>
+</div>
+<div class="flex-1">
+<!-- Item 1 -->
+<div class="list-item">
+<div class="icon-box bg-blue-50" style="color: #2F80ED;">
+<i class="fa-solid fa-check"></i>
+</div>
+<div>
+<p class="font-bold text-gray-900 m-0">Lien Unique &amp; Mobile-First</p>
+<p class="text-xs text-gray-500 m-0">Accessible partout, expérience parfaite</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="list-item">
+<div class="icon-box bg-blue-50" style="color: #2F80ED;">
+<i class="fa-solid fa-layer-group"></i>
+</div>
+<div>
+<p class="font-bold text-gray-900 m-0">Projets Structurés</p>
+<p class="text-xs text-gray-500 m-0">Preuves tangibles mises en valeur</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="list-item">
+<div class="icon-box bg-blue-50" style="color: #2F80ED;">
+<i class="fa-solid fa-fingerprint"></i>
+</div>
+<div>
+<p class="font-bold text-gray-900 m-0">Présentation Mémorable</p>
+<p class="text-xs text-gray-500 m-0">Storytelling et design pro qui marquent</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="list-item">
+<div class="icon-box bg-blue-50" style="color: #2F80ED;">
+<i class="fa-brands fa-whatsapp"></i>
+</div>
+<div>
+<p class="font-bold text-gray-900 m-0">Réponses Rapides</p>
+<p class="text-xs text-gray-500 m-0">CTA visibles et contact sans friction</p>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-4 border-t border-gray-100 text-center">
+<p class="text-sm font-bold m-0 uppercase tracking-wide" style="color: #27AE60;">Résultat : + de Crédibilité &amp; d'Entretiens</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Strip -->
+<div class="absolute bottom-0 left-0 w-full h-2 flex z-20">
+<div class="h-full w-1/3" style="background-color: #0B1F3B;"></div>
+<div class="h-full w-1/3" style="background-color: #2F80ED;"></div>
+<div class="h-full w-1/3" style="background-color: #27AE60;"></div>
+</div>
+</div>
+</body>
+</html>

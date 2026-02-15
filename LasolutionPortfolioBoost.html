@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortfolioBoost - La Solution</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #F5F7FA;
+            color: #111827;
+        }
+        .font-sora {
+            font-family: 'Sora', sans-serif;
+        }
+        .bg-deep {
+            background-color: #0B1F3B;
+        }
+        .bg-accent {
+            background-color: #2F80ED;
+        }
+        .bg-success {
+            background-color: #27AE60;
+        }
+        .text-accent {
+            color: #2F80ED;
+        }
+        .text-deep {
+            color: #0B1F3B;
+        }
+        .feature-card {
+            background-color: white;
+            border: 1px solid #E5E7EB;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -5px rgba(47, 128, 237, 0.15);
+            border-color: #BFDBFE;
+            z-index: 10;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 4px;
+            background-color: #2F80ED;
+            transition: width 0.3s ease;
+        }
+        .feature-card:hover::before {
+            width: 100%;
+        }
+        .icon-box {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover .icon-box {
+            transform: scale(1.1) rotate(5deg);
+        }
+        /* Color themes for cards */
+        .theme-blue .icon-box { background-color: rgba(47, 128, 237, 0.1); color: #2F80ED; }
+        .theme-dark .icon-box { background-color: rgba(11, 31, 59, 0.1); color: #0B1F3B; }
+        .theme-green .icon-box { background-color: rgba(39, 174, 96, 0.1); color: #27AE60; }
+        
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 24px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="w-full px-16 pt-10 mb-6 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-md bg-accent">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<p class="font-sora text-xl font-bold tracking-tight text-gray-800 m-0">PortfolioBoost</p>
+</div>
+<h1 class="font-sora text-4xl font-extrabold text-gray-900 leading-tight">
+                    La solution complète
+                </h1>
+<p class="text-gray-500 mt-2 text-lg">Tout ce dont tu as besoin pour faire la différence.</p>
+</div>
+<div class="flex gap-3">
+<div class="px-4 py-2 bg-blue-50 rounded-lg border border-blue-100 flex items-center gap-2">
+<i class="fa-solid fa-check text-accent text-sm"></i>
+<p class="text-sm font-semibold text-deep m-0">Optimisé Recrutement</p>
+</div>
+<div class="px-4 py-2 bg-green-50 rounded-lg border border-green-100 flex items-center gap-2">
+<i class="fa-solid fa-bolt text-green-600 text-sm"></i>
+<p class="text-sm font-semibold text-deep m-0">Prêt en 48h</p>
+</div>
+</div>
+</div>
+<!-- Main Grid Content -->
+<div class="px-16 pb-12 flex-1 relative z-10">
+<div class="grid-layout h-full">
+<!-- Feature 1: Design Pro -->
+<div class="feature-card rounded-2xl p-6 theme-blue">
+<div class="icon-box">
+<i class="fa-solid fa-palette"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Design Professionnel</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Une esthétique épurée, moderne et crédible qui valorise instantanément ton image de marque personnelle.
+                    </p>
+</div>
+<!-- Feature 2: Mobile First -->
+<div class="feature-card rounded-2xl p-6 theme-blue">
+<div class="icon-box">
+<i class="fa-solid fa-mobile-screen-button"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">100% Mobile-First</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Une expérience fluide et parfaite sur smartphone, le support privilégié par les recruteurs pressés.
+                    </p>
+</div>
+<!-- Feature 3: Structure Stratégique -->
+<div class="feature-card rounded-2xl p-6 theme-dark">
+<div class="icon-box">
+<i class="fa-solid fa-chess-queen"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Structure Stratégique</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Accroches percutantes, hiérarchie de l'information et mise en avant des compétences clés pour convaincre.
+                    </p>
+</div>
+<!-- Feature 4: Intégrations Tech -->
+<div class="feature-card rounded-2xl p-6 theme-dark">
+<div class="icon-box">
+<i class="fa-solid fa-share-nodes"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Intégrations Centralisées</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Connexions directes vers LinkedIn, GitHub, Behance et ton CV PDF téléchargeable en un clic.
+                    </p>
+</div>
+<!-- Feature 5: SEO & Performance -->
+<div class="feature-card rounded-2xl p-6 theme-green">
+<div class="icon-box">
+<i class="fa-solid fa-gauge-high"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Vitesse &amp; SEO</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Un site ultra-rapide optimisé pour Google, qui charge instantanément même avec une connexion lente.
+                    </p>
+</div>
+<!-- Feature 6: Mise en ligne Rapide -->
+<div class="feature-card rounded-2xl p-6 theme-green">
+<div class="icon-box">
+<i class="fa-solid fa-link"></i>
+</div>
+<h3 class="font-sora text-xl font-bold text-gray-900 mb-2">Lien Unique &amp; Rapide</h3>
+<p class="text-gray-600 text-sm leading-relaxed m-0">
+                        Ton portfolio prêt à l'emploi avec un lien court et mémorable à partager partout (CV, WhatsApp, Bio).
+                    </p>
+</div>
+</div>
+</div>
+<!-- Footer Strip -->
+<div class="absolute bottom-0 left-0 w-full h-2 flex z-20">
+<div class="h-full bg-deep w-1/3"></div>
+<div class="h-full bg-accent w-1/3"></div>
+<div class="h-full bg-success w-1/3"></div>
+</div>
+</div>
+</body>
+</html>

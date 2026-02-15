@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>PortfolioBoost - Offre de Lancement</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F5F7FA;
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            background-color: #F5F7FA;
+            color: #111827;
+        }
+        .font-sora { font-family: 'Sora', sans-serif; }
+        .bg-deep { background-color: #0B1F3B; }
+        .bg-accent { background-color: #2F80ED; }
+        .bg-success { background-color: #27AE60; }
+        .text-deep { color: #0B1F3B; }
+        .text-accent { color: #2F80ED; }
+        .text-success { color: #27AE60; }
+
+        /* Main Content Box */
+        .offer-container {
+            background-color: #0B1F3B;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(11, 31, 59, 0.4);
+            position: relative;
+            overflow: visible;
+            display: flex;
+            height: 100%;
+        }
+
+        .offer-content-left {
+            padding: 48px;
+            color: white;
+            z-index: 10;
+            flex: 1.2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .offer-content-right {
+            background-color: white;
+            border-top-right-radius: 24px;
+            border-bottom-right-radius: 24px;
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* Decorative Elements */
+        .circle-bg {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background-color: rgba(47, 128, 237, 0.15);
+            top: -50px;
+            left: -50px;
+            z-index: 0;
+        }
+        
+        .dots-pattern {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 100px;
+            height: 100px;
+            background-image: radial-gradient(#E5E7EB 2px, transparent 2px);
+            background-size: 10px 10px;
+            opacity: 0.5;
+        }
+
+        /* Urgency Badge */
+        .urgency-badge {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            background-color: #EF4444;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(239, 68, 68, 0.4);
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 0.05em;
+            transform: rotate(2deg);
+            z-index: 30;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 4px solid white;
+        }
+        
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background-color: white;
+            border-radius: 50%;
+            box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
+            /* Animation effect would be here, simplified for export */
+        }
+
+        /* Benefit List */
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 16px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .benefit-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: rgba(47, 128, 237, 0.2);
+            color: #2F80ED;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+
+        /* Pricing Card inside */
+        .price-tag {
+            font-family: 'Sora', sans-serif;
+            font-weight: 800;
+            color: #2F80ED;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #9CA3AF;
+            font-size: 18px;
+        }
+        
+        .whatsapp-btn {
+            background-color: #27AE60;
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-size: 18px;
+            box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+            width: 100%;
+            transition: transform 0.2s;
+            margin-top: 20px;
+        }
+
+        .guarantee-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #6B7280;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+<div class="slide-container">
+<!-- Header -->
+<div class="w-full px-16 pt-10 mb-6 flex justify-between items-end">
+<div>
+<div class="flex items-center gap-3 mb-2">
+<div class="w-8 h-8 rounded-lg flex items-center justify-center text-white text-sm font-bold shadow-md bg-accent">
+<i class="fa-solid fa-rocket"></i>
+</div>
+<p class="font-sora text-xl font-bold tracking-tight text-gray-800 m-0">PortfolioBoost</p>
+</div>
+<h1 class="font-sora text-4xl font-extrabold text-gray-900 leading-tight">
+                    Offre de lancement exclusive
+                </h1>
+<p class="text-gray-500 mt-2 text-lg">Pour les 20 premiers inscrits uniquement.</p>
+</div>
+</div>
+<!-- Main Offer Content -->
+<div class="flex-1 px-16 pb-12 flex justify-center items-center">
+<div class="offer-container w-full h-full">
+<!-- Urgency Badge -->
+<div class="urgency-badge">
+<div class="pulse-dot"></div>
+<p class="m-0">20 Places Limitées</p>
+</div>
+<!-- Left Content: Value Prop -->
+<div class="offer-content-left relative">
+<div class="circle-bg"></div>
+<h2 class="font-sora text-3xl font-bold text-white mb-2 relative z-10">
+                    Audit Gratuit + Réduction
+                </h2>
+<p class="text-blue-200 text-lg mb-8 relative z-10">
+                    Ne lance pas ton portfolio au hasard. Obtiens un diagnostic pro avant de commencer.
+                </p>
+<div class="relative z-10">
+<!-- Benefit 1 -->
+<div class="benefit-item">
+<div class="benefit-icon text-white">
+<i class="fa-solid fa-magnifying-glass"></i>
+</div>
+<div>
+<h3 class="font-bold text-white text-lg m-0">Revue Express Profil</h3>
+<p class="text-gray-300 text-sm m-0">Analyse rapide de ton CV, LinkedIn et projets actuels.</p>
+</div>
+</div>
+<!-- Benefit 2 -->
+<div class="benefit-item">
+<div class="benefit-icon text-white">
+<i class="fa-solid fa-clipboard-check"></i>
+</div>
+<div>
+<h3 class="font-bold text-white text-lg m-0">Plan d'Action Concret</h3>
+<p class="text-gray-300 text-sm m-0">Recommandations sur la structure et les projets à mettre en avant.</p>
+</div>
+</div>
+<!-- Benefit 3 -->
+<div class="benefit-item mb-0">
+<div class="benefit-icon text-white">
+<i class="fa-solid fa-percent"></i>
+</div>
+<div>
+<h3 class="font-bold text-white text-lg m-0">Réduction "Early Bird"</h3>
+<p class="text-gray-300 text-sm m-0">Prix spécial lancement sur la création de ton portfolio.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Content: CTA & Action -->
+<div class="offer-content-right">
+<div class="dots-pattern"></div>
+<div class="text-center mb-6">
+<p class="text-gray-500 font-bold uppercase tracking-wide text-sm m-0 mb-2">Valeur totale</p>
+<div class="flex items-center justify-center gap-4">
+<p class="old-price m-0">50 000 FCFA</p>
+<p class="price-tag text-5xl m-0 text-deep">GRATUIT</p>
+</div>
+<p class="text-green-600 font-bold text-sm mt-2 m-0 bg-green-50 inline-block px-3 py-1 rounded-full">
+                        (L'audit est 100% offert sans engagement)
+                    </p>
+</div>
+<div class="bg-gray-50 p-6 rounded-xl border border-gray-100 mb-6">
+<p class="font-bold text-gray-800 mb-3 text-center m-0">Comment en profiter ?</p>
+<ol class="text-sm text-gray-600 space-y-3 m-0 pl-5">
+<li class="pl-2">Clique sur le bouton ci-dessous</li>
+<li class="pl-2">Envoie le mot-clé <strong>"AUDIT"</strong> sur WhatsApp</li>
+<li class="pl-2">Reçois ton créneau d'échange sous 24h</li>
+</ol>
+</div>
+<div class="mt-auto">
+<div class="whatsapp-btn cursor-pointer">
+<i class="fa-brands fa-whatsapp text-2xl"></i>
+<span>Demander mon audit</span>
+</div>
+<div class="guarantee-badge">
+<i class="fa-solid fa-shield-halved text-gray-400"></i>
+<p class="m-0">Aucun paiement requis pour l'audit</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Strip -->
+<div class="absolute bottom-0 left-0 w-full h-2 flex z-20">
+<div class="h-full bg-deep w-1/3"></div>
+<div class="h-full bg-accent w-1/3"></div>
+<div class="h-full bg-success w-1/3"></div>
+</div>
+</div>
+</body>
+</html>
